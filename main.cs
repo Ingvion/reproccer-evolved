@@ -47,7 +47,7 @@ static class Executor
         if (!Directory.Exists(userDir))
         {
             userDir = $"{Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)}\\ReProccer Evolved User Data\\";
-            Console.WriteLine($"\n~> It seems that specified user data folder \"{Settings!.General.UserDataPath}\" for the patcher does not exist; default one " +
+            Console.WriteLine($"\n~> It seems that specified user data folder for the patcher does not exist; default one " +
                 $"will be used instead (\"{userDir}\").\n");
         }
         else
@@ -96,13 +96,14 @@ static class Executor
             Console.WriteLine($"\n~> Patch file requires too many master files and will be split into several parts.\n" +
                 $"~> Rename the generated file and run ReProccer Evolved again to proceed.\n");
 
-            File.WriteAllLines($"{userDir}/session", Session.Select(formKey => formKey.ToString()));
+            File.WriteAllLines($"{userDir}session", Session.Select(formKey => formKey.ToString()));
         }
         else
         {
             Console.WriteLine($"\n~> Patching completed!\n");
 
-            File.WriteAllText($"{userDir}/session", string.Empty);
+            File.WriteAllLines($"{userDir}session", Session.Select(formKey => formKey.ToString()));
+            //File.WriteAllText($"{userDir}session", string.Empty);
         }
 
         formKeyCache.Commit();
