@@ -51,8 +51,8 @@ public class GeneralSettings
     ];
 
     [SettingName("Custom user data folder")]
-    [Tooltip("Specify the path to your own ReProccer Evolved user data folder here, or leave empty \n"
-        + "to create (if none) and use the default path (\"Documents\\ReProccer Evolved User Data\")")]
+    [Tooltip("Specify the path to your own ReProccer Evolved user data folder here, or leave as is or empty to use the default\n"
+        + "path for your system (\"{Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)}\\ReProccer Evolved User Data\\\")")]
     public string UserDataPath {
         get => _userDataPath;
         set => _userDataPath = string.IsNullOrWhiteSpace(value) ? 
