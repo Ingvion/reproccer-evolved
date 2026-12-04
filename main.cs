@@ -52,8 +52,9 @@ static class Executor
             userDir = $"{Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)}\\ReProccer Evolved User Data\\";
         }
 
-        Directory.CreateDirectory($"{userDir}rules");
-        Directory.CreateDirectory($"{userDir}locales");
+        string pathDiv = userDir.EndsWith("\\") ? "" : "\\";
+        Directory.CreateDirectory($"{userDir}{pathDiv}rules");
+        Directory.CreateDirectory($"{userDir}{pathDiv}locales");
 
         // records required for patching
         LoadSession(userDir);
@@ -74,7 +75,7 @@ static class Executor
             .Where(plugin => plugin.Mod!.ModHeader.Author != "ReProccer Evolved")
             .WinningOverrides<IConstructibleObjectGetter>()];
 
-        var formKeyCache = new TextFileFormKeyAllocator(State.PatchMod, $"{userDir}formsCache");
+        var formKeyCache = new TextFileFormKeyAllocator(State.PatchMod, $"{userDir}{pathDiv}formsCache");
         State.PatchMod.SetAllocator(formKeyCache);
 
         // running patchers
