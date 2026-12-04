@@ -49,6 +49,11 @@ public class GeneralSettings
         "Skyrim AE Redone - Enchanted Weaponry.esp",
         "ShowRaceMenuAlternative.esp"
     ];
+
+    [SettingName("Custom user data folder")]
+    [Tooltip("Specify the path to your own ReProccer Evolved user data folder here, or leave empty \n"
+        + "to use the default path (\"Documents\\ReProccer Evolved User Data\")")]
+    public string UserDataPath { get; set; } = "";
   
     [SettingName("Master files limit")]
     [Tooltip("Defines the limit of master files at which ReProccer Evolved splits the patch into several parts.\n\n" +
