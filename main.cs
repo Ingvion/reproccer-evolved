@@ -102,8 +102,7 @@ static class Executor
         {
             Console.WriteLine($"\n~> Patching completed!\n");
 
-            File.WriteAllLines($"{userDir}session", Session.Select(formKey => formKey.ToString()));
-            //File.WriteAllText($"{userDir}session", string.Empty);
+            File.WriteAllText($"{userDir}session", string.Empty);
         }
 
         formKeyCache.Commit();
