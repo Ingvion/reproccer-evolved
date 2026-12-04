@@ -47,7 +47,7 @@ static class Executor
         if (!Directory.Exists(userDir))
         {
             userDir = $"{Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)}\\ReProccer Evolved User Data\\";
-            Console.WriteLine($"\n~> It seems that specified path \"{Settings!.General.UserDataPath}\" does not exist - default user data folder " +
+            Console.WriteLine($"\n~> It seems that specified user data folder \"{Settings!.General.UserDataPath}\" for the patcher does not exist; default one " +
                 $"will be used instead (\"{userDir}\").\n");
         }
         else
