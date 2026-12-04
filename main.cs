@@ -118,10 +118,10 @@ static class Executor
     /// </summary>
     private static void LoadSession(string userPath)
     {
-        if (!File.Exists($"{userPath}/session") || new FileInfo($"{userPath}/session").Length == 0)
+        if (!File.Exists($"{userPath}session") || new FileInfo($"{userPath}session").Length == 0)
             return;
 
-        foreach (var entry in File.ReadLines($"{userPath}/session"))
+        foreach (var entry in File.ReadLines($"{userPath}session"))
         {
             if (string.IsNullOrWhiteSpace(entry)) continue;
 
