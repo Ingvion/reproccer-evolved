@@ -52,8 +52,8 @@ public class GeneralSettings
 
     [SettingName("Custom user data folder")]
     [Tooltip("Specify the path to your own ReProccer Evolved user data folder here, or leave empty \n"
-        + "to use the default path (\"Documents\\ReProccer Evolved User Data\")")]
-    public string UserDataPath { get; set; } = "";
+        + "to create (if none) and use the default path (\"Documents\\ReProccer Evolved User Data\")")]
+    public string UserDataPath { get; set; } = $"{Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)}\\ReProccer Evolved User Data\\";
   
     [SettingName("Master files limit")]
     [Tooltip("Defines the limit of master files at which ReProccer Evolved splits the patch into several parts.\n\n" +
