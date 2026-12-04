@@ -44,15 +44,14 @@ static class Executor
         Console.Write("\n====================\n");
 
         string userDir = Settings!.General.UserDataPath;
-        if (userDir != "" && !Directory.Exists(userDir))
+        if (userDir == "" && !Directory.Exists(userDir))
         {
-            Console.WriteLine($"\n~> It seems that specified path \"{userDir}\" does not exist - default user data folder .\n" +
-                $"~> will be used instead (\"Documents\\ReProccer Evolved User Data\").\n");
-        }
-        else if (userDir == "")
-        {
+            Console.WriteLine($"\n~~~ It seems that specified path \"{userDir}\" does not exist - default user data folder " +
+                $"will be used instead (\"Documents\\ReProccer Evolved User Data\") ~~~\n");
+
             userDir = $"{Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)}\\ReProccer Evolved User Data\\";
         }
+
         Directory.CreateDirectory($"{userDir}rules");
         Directory.CreateDirectory($"{userDir}locales");
 
