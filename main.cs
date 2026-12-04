@@ -51,6 +51,10 @@ static class Executor
 
             userDir = $"{Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)}\\ReProccer Evolved User Data\\";
         }
+        else
+        {
+            Console.WriteLine($"\n~> Using \"{userDir}\" as user data folder for the patcher.\n");
+        }
 
         userDir = userDir.EndsWith("\\") ? userDir : userDir + "\\";
         Directory.CreateDirectory($"{userDir}rules");
